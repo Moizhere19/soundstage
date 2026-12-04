@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700" role="img" aria-label="Abstract vinyl artwork">
+ <defs><linearGradient id="bg"><stop stop-color="#21172d"/><stop offset="1" stop-color="#634a72"/></linearGradient></defs>
+ <path fill="url(#bg)" d="M0 0h1000v700H0z"/>
+ <path fill="#b7846d" opacity=".45" d="M600 0h400v700H320z"/>
+ <circle cx="540" cy="355" r="262" fill="#1f1729" stroke="#e6bb92" stroke-width="6"/>
+ <g fill="none" stroke="#837189" stroke-width="2">
+  <circle cx="540" cy="355" r="240"/><circle cx="540" cy="355" r="211"/><circle cx="540" cy="355" r="175"/><circle cx="540" cy="355" r="147"/>
+ </g>
+ <circle cx="540" cy="355" r="92" fill="#e6bb92"/><circle cx="540" cy="355" r="11" fill="#21172d"/>
+</svg>

@@ -1,0 +1,16 @@
+.env
+.env.*
+config/local.php
+config/production.php
+config/mail.php
+*.log
+*.zip
+*.sql
+!database/schema.sql
+!database/seed-demo.sql
+!database/migrations/*.sql
+assets/uploads/*
+!assets/uploads/.htaccess
+assets/songs/
+assets/backgrounds/
+assets/Background Videos/

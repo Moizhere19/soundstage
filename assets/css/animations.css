@@ -1,0 +1,184 @@
+/* ============================================================
+   SoundStage — motion layer
+   Loaded after the colour themes, for every theme.
+   JS adds html.ss-motion so content never stays hidden if JS fails.
+   ============================================================ */
+
+@keyframes ssPageIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ssFadeUp {
+  from { opacity: 0; translate: 0 22px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes ssCardIn {
+  from { opacity: 0; translate: 0 18px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes ssAuroraDrift {
+  0% { background-position: 0% 50%, 100% 50%, 0 0; }
+  50% { background-position: 32% 46%, 68% 54%, 0 0; }
+  100% { background-position: 64% 52%, 36% 48%, 0 0; }
+}
+
+@keyframes ssGlowShift {
+  0% { transform: scale(1) translate3d(0, 0, 0); opacity: .82; }
+  50% { transform: scale(1.08) translate3d(-16px, 10px, 0); opacity: 1; }
+  100% { transform: scale(1.03) translate3d(12px, -8px, 0); opacity: .9; }
+}
+
+@keyframes ssCoverPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 46, 154, 0), 0 0 18px rgba(139, 61, 255, .15); }
+  50% { box-shadow: 0 0 0 4px rgba(255, 46, 154, .08), 0 0 30px rgba(34, 229, 255, .22); }
+}
+
+@keyframes ssNavGlow {
+  0%, 100% { box-shadow: inset 0 0 24px rgba(255, 46, 154, .08), 0 0 18px rgba(139, 61, 255, .08); }
+  50% { box-shadow: inset 0 0 24px rgba(255, 46, 154, .13), 0 0 28px rgba(34, 229, 255, .12); }
+}
+
+html.ss-motion body {
+  animation: ssPageIn .45s ease both;
+}
+
+/* Scroll progress */
+.ss-scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 3px;
+  z-index: 300;
+  pointer-events: none;
+  background: transparent;
+}
+
+.ss-scroll-progress > i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--grad, linear-gradient(90deg, var(--accent), var(--cyan)));
+  box-shadow: 0 0 16px var(--accent), 0 0 3px #fff;
+  transition: width .12s linear;
+}
+
+/* Scroll reveal — uses translate so card hover transforms still work. */
+html.ss-motion .ss-reveal {
+  opacity: 0;
+  translate: 0 26px;
+  transition:
+    opacity .72s cubic-bezier(.2, .8, .2, 1),
+    translate .72s cubic-bezier(.2, .8, .2, 1);
+  transition-delay: var(--ss-delay, 0ms);
+  will-change: opacity, translate;
+}
+
+html.ss-motion .ss-reveal.ss-in {
+  opacity: 1;
+  translate: 0 0;
+}
+
+html.ss-motion .ss-reveal.ss-done {
+  will-change: auto;
+}
+
+/* Hero copy enters in sequence on first paint. */
+html.ss-motion .paper-hero-copy > * {
+  animation: ssFadeUp .8s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+html.ss-motion .paper-hero-copy > *:nth-child(1) { animation-delay: .08s; }
+html.ss-motion .paper-hero-copy > *:nth-child(2) { animation-delay: .16s; }
+html.ss-motion .paper-hero-copy > *:nth-child(3) { animation-delay: .24s; }
+html.ss-motion .paper-hero-copy > *:nth-child(4) { animation-delay: .32s; }
+html.ss-motion .paper-hero-copy > *:nth-child(5) { animation-delay: .40s; }
+
+/* Aurora background — only the Colorful theme gets the moving sky. */
+html[data-theme="colorful"] body.paper-vinyl.has-player {
+  background-size: 175% 175%, 160% 160%, auto;
+  animation: ssAuroraDrift 28s ease-in-out infinite alternate;
+}
+
+html[data-theme="colorful"] body.admin-body {
+  background-size: 175% 175%, 165% 165%, auto;
+  animation: ssAuroraDrift 30s ease-in-out infinite alternate;
+}
+
+html[data-theme="colorful"] body.paper-vinyl::before {
+  animation: ssGlowShift 22s ease-in-out infinite alternate;
+}
+
+/* A tiny reaction from the player while audio is playing. */
+html.ss-motion .player-bar.is-playing .player-track .cover {
+  animation: ssCoverPulse 2.8s ease-in-out infinite;
+}
+
+/* Admin active navigation breathes, but stays readable. */
+html.ss-motion[data-theme="colorful"] .side-nav a.is-active {
+  animation: ssNavGlow 5s ease-in-out infinite;
+}
+
+/* A desktop-only cursor wash for the Aurora theme. */
+.ss-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  width: 380px;
+  height: 380px;
+  margin: -190px 0 0 -190px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(circle, rgba(34, 229, 255, .13), rgba(255, 46, 154, .07) 42%, transparent 70%);
+  filter: blur(10px);
+  mix-blend-mode: screen;
+  transition: opacity .35s ease;
+}
+
+html[data-theme="colorful"] .ss-cursor.is-active {
+  opacity: 1;
+}
+
+@media (max-width: 720px) {
+  html.ss-motion .paper-hero-copy > * {
+    animation-duration: .62s;
+  }
+  .ss-cursor {
+    display: none;
+  }
+  .ss-scroll-progress {
+    height: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="colorful"] body.paper-vinyl .hero-actions,
+  html[data-theme="colorful"] body.paper-vinyl .paper-hero h1,
+  html[data-theme="colorful"] body.paper-vinyl .paper-hero .lead {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  html.ss-motion body,
+  html.ss-motion .paper-hero-copy > *,
+  html.ss-motion .player-bar.is-playing .player-track .cover,
+  html[data-theme="colorful"] body.paper-vinyl.has-player,
+  html[data-theme="colorful"] body.admin-body,
+  html[data-theme="colorful"] body.paper-vinyl::before,
+  html.ss-motion[data-theme="colorful"] .side-nav a.is-active,
+  html.ss-motion .ss-reveal {
+    animation: none !important;
+    transition: none !important;
+  }
+  html.ss-motion .ss-reveal {
+    opacity: 1;
+    translate: none;
+  }
+  .ss-cursor {
+    display: none !important;
+  }
+}
